@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04060c" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>ElNino — PS5 14.20 · 14.22 · 14.23 Jailbreak</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="grid"></span>
+    </div>
+
+    <main class="shell">
+      <header class="top">
+        <div class="brand">
+          <img class="logo" src="project-logo.png" alt="" />
+          <div class="brand-text">
+            <strong>ElNino</strong>
+            <span>BreadJS &amp; Ascend</span>
+          </div>
+        </div>
+        <div class="top-right">
+          <span class="chip chip-gh">canboytc.github.io/elnino</span>
+          <span class="chip chip-fw">PS5 · 14.20</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>WebKit Zinciri · FontRanges Native Bootstrap</p>
+          <h1 class="title">ELNINO</h1>
+          <p class="lead">Sayfa açılır açılmaz zincir kendiliğinden çalışır; dokunmana gerek yok. İlerlemeyi soldan, canlı logları sağdaki konsoldan izle.</p>
+
+          <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Firmware algılanıyor…</p>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-label">İlerleme</span>
+              <span class="panel-count" id="ui-count">0 / 21</span>
+            </div>
+            <div class="track"><div class="bar" id="ui-bar"></div></div>
+            <p class="step" id="ui-step">Başlatılıyor…</p>
+            <div class="stats">
+              <span class="stat"><i>durum</i><b id="ui-state">Hazır</b></span>
+              <span class="stat"><i>süre</i><b id="ui-time">0,0 sn</b></span>
+              <span class="stat"><i>aşama</i><b id="ui-stage">başlangıç</b></span>
+            </div>
+          </div>
+        </div>
+
+        <section class="console" aria-label="Jailbreak logları">
+          <div class="console-head">
+            <div class="console-title">
+              <span class="term-icon" aria-hidden="true">&gt;_</span>
+              <h2>Canlı Log</h2>
+            </div>
+            <span class="console-status"><span class="status-dot" id="status-dot"></span><span id="status-text">Hazır</span></span>
+          </div>
+          <div class="log-output" id="log-output" role="log" aria-live="polite" aria-relevant="additions">
+            <pre id="console"></pre>
+          </div>
+          <div class="console-foot">
+            <span>CONSOLE OUTPUT</span>
+            <span id="log-count">native bootstrap</span>
+          </div>
+        </section>
+      </section>
+
+      <p id="success-banner" class="banner banner-ok" role="status" hidden></p>
+      <p id="restart-banner" class="banner banner-err" role="alert" hidden>
+        &#9888; Bir şeyler ters gitti &mdash; <strong>PS5'i yeniden başlat</strong> ve bu sayfayı tekrar aç.
+      </p>
+
+      <footer class="foot">
+        <span>Desteklenen: 14.00 · 14.10 · 14.20 · 14.22 · 14.23</span>
+        <span>SSN · TFujiwara · discodrew · UnknownLabs</span>
+      </footer>
+    </main>
+
+    <!-- Native bootstrap: load the modular src/ chain entry. src/main.js loads
+         src/core.js (the logger that writes to #console above) and the rest of the
+         chain, then runs fontranges_main(). All on-screen output goes through #console. -->
+    <script>
+      (function () {
+        const script = document.createElement('script');
+        script.src = 'src/main.js?v=' + Date.now();
+        script.async = false;
+        document.body.appendChild(script);
+      })();
+    </script>
+    <script src="ui.js?v=1"></script>
+  </body>
+</html>

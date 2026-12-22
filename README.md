@@ -1,0 +1,46 @@
+# ElNino — PS5 14.20 Jailbreak (canboytc)
+
+PS5 WebKit jailbreak zinciri (**FontRanges native bootstrap**) — **BreadJS & Ascend** tarafından geliştirildi.
+Bu depo, zincirin çalıştığı doğrulanan (PS5 14.20) sürümünü **canboytc** GitHub Pages üzerinden yayınlar ve modern bir arayüzle sunar.
+
+> Sayfa açıldığı anda zincir **otomatik** çalışır. Hiçbir butona basmak gerekmez; sonuç canlı log panelinde görünür.
+
+## Desteklenen firmware
+
+| Firmware | Durum |
+| :------: | :---- |
+| 14.00 | 🟢 Destekli |
+| 14.10 | 🟢 Destekli |
+| 14.20 | 🟢 Destekli (bu sayfada doğrulandı) |
+| 14.22 | 🟢 Destekli |
+| 14.23 | 🟢 Destekli |
+
+## PS5'te nasıl kullanılır?
+
+Kendi bilgisayarınızın IP'sine ihtiyaç yoktur; ElNino'nun resmî talimatındaki genel DNS kullanılır.
+
+1. **PS5 → Ayarlar → Ağ → İnternet Bağlantısı Kur** → kullandığınız bağlantıyı düzenleyin → **Gelişmiş Ayarlar** → **DNS Ayarları: Elle**.
+2. **Birincil DNS: `45.56.67.85`** (İkincil DNS'i boş bırakın). IP ayarlarına dokunmayın, otomatik kalsın.
+3. **Ayarlar → Kılavuzlar ve İpuçları → Kullanıcı Rehberi**'ni açın. Bu DNS ile rehber bir tarayıcı gibi açılır.
+4. Tarayıcıda şu adrese gidin:
+
+   **https://canboytc.github.io/elnino/**
+
+5. Zincir kendiliğinden başlar. Başarıda ekranda `pid = ...` satırı ve yeşil "Jailbreak complete!" bildirimi görünür.
+
+> ⚠️ PS5 "Güncelleme mevcut" uyarısı gösterirse **güncellemeyi kurmayın** (14.20'yi kaybetmemek için).
+
+## Ekran görüntüsü / arayüz
+
+- Koyu, sade ve dikkat çekici arayüz: canlı durum, ilerleme çubuğu, geçen süre ve renkli canlı log konsolu.
+- Log satırları İngilizce (zincirin kendi çıktısı), arayüz metinleri Türkçe.
+
+## Credits
+
+- **BreadJS** & **Ascend** — ElNino zinciri (kaynak: https://github.com/BreadJS/elnino)
+- **SSN (Jaden Miller)** — userland R/W
+- **TFujiwara** — NaN subscription
+- **discodrew** — Claude subscription
+- **UnknownLabs community**
+
+Bu depo yalnızca barındırma + arayüz katmanıdır; zincirin hakları orijinal geliştiricilerine aittir.
