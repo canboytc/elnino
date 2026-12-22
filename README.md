@@ -17,12 +17,13 @@ Bu depo, zincirin çalıştığı doğrulanan (PS5 14.20) sürümünü **canboyt
 
 ## PS5'te nasıl kullanılır?
 
-Kendi bilgisayarınızın IP'sine ihtiyaç yoktur; ElNino'nun resmî talimatındaki genel DNS kullanılır.
+Kendi bilgisayarınızın IP'sine ihtiyaç yoktur; **Sony'nin güncelleme sunucularını da kapatan** ElNino genel DNS'i kullanılır.
 
 1. **PS5 → Ayarlar → Ağ → İnternet Bağlantısı Kur** → kullandığınız bağlantıyı düzenleyin → **Gelişmiş Ayarlar** → **DNS Ayarları: Elle**.
 2. **Birincil DNS: `45.56.67.85`** (İkincil DNS'i boş bırakın). IP ayarlarına dokunmayın, otomatik kalsın.
-3. **Ayarlar → Kılavuzlar ve İpuçları → Kullanıcı Rehberi**'ni açın. Bu DNS ile rehber bir tarayıcı gibi açılır.
-4. Tarayıcıda şu adrese gidin:
+   Bu DNS, PlayStation güncelleme/mağaza sunucularını `0.0.0.0` adresine yönlendirir; böylece güncelleme indirilmez.
+3. **Ayarlar → Kılavuzlar ve İpuçları → Kullanıcı Rehberi**'ni açın. Bu DNS ile rehber doğrudan **PS5 Jailbreak Redirect** sayfasını açar (adres kutusu olan sayfa).
+4. Açılan sayfadaki adres kutusuna şunu yazıp **Go**'ya basın:
 
    **https://canboytc.github.io/elnino/**
 
