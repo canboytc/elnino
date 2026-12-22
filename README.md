@@ -31,6 +31,17 @@ Kendi bilgisayarınızın IP'sine ihtiyaç yoktur; **Sony'nin güncelleme sunucu
 
 > ⚠️ PS5 "Güncelleme mevcut" uyarısı gösterirse **güncellemeyi kurmayın** (14.20'yi kaybetmemek için).
 
+## Payload Manager (v0.6.6)
+
+Jailbreak tamamlandıktan sonra sayfadaki **PS5'e Gönder** butonu Payload Manager'ı (`payloads/pldmgr_v0.6.6.elf`) PS5'teki elfldr'ye (port 9021) tek seferde indirtip çalıştırır. Buton yalnız zincir başarıyla bitince aktif olur.
+
+- Panel: **http://<PS5-IP>:8084** (ör. `http://192.168.1.35:8084`) — PC, telefon veya PS5 tarayıcısından açılır.
+- Panelden **kstuff**, etaHEN vb. payload'lar indirilebilir; PC'den `.elf` yüklenebilir.
+- **ELF İndir** butonu dosyayı bilgisayara indirir (USB'ye kopyalayıp kullanmak için).
+- PC'den komut satırıyla göndermek için: `curl "http://<PS5-IP>:9021/?uri=https://canboytc.github.io/elnino/payloads/pldmgr_v0.6.6.elf&pipe=0"`
+
+Kaynak: [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) (GPL-3.0).
+
 ## Ekran görüntüsü / arayüz
 
 - Koyu, sade ve dikkat çekici arayüz: canlı durum, ilerleme çubuğu, geçen süre ve renkli canlı log konsolu.

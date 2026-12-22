@@ -85,6 +85,46 @@
       clearInterval(timer);
       timer = null;
     }
+    if (sendBtn && body.classList.contains('is-done') && sendBtn.getAttribute('aria-disabled') === 'true') {
+      sendBtn.removeAttribute('aria-disabled');
+    }
+  }
+
+  // ---------- Payload Manager: PS5'e gönder (elfldr :9021) ----------
+  var sendBtn = doc.getElementById('btn-pldmgr-send');
+  var toolMsg = doc.getElementById('tool-msg');
+
+  function setToolMsg(text, isErr) {
+    if (!toolMsg) return;
+    toolMsg.textContent = text;
+    toolMsg.className = 'tool-msg' + (isErr ? ' is-err' : '');
+  }
+
+  if (sendBtn) {
+    sendBtn.addEventListener('click', function (ev) {
+      var url = sendBtn.getAttribute('href');
+      if (!body.classList.contains('is-done')) { ev.preventDefault(); return; }
+      ev.preventDefault();
+      setToolMsg('PS5\u2019e gönderiliyor\u2026', false);
+      var navigate = function (msg, isErr) {
+        setToolMsg(msg, isErr !== false);
+        window.location.href = url;
+      };
+      try {
+        if (typeof fetch !== 'function') { navigate('', false); return; }
+        fetch(url, { mode: 'cors', cache: 'no-store' }).then(function (res) {
+          if (res && res.ok) {
+            setToolMsg('\u2713 PS5\u2019e gönderildi \u2014 Payload Manager başlatılıyor. Panel: http://<PS5-IP>:8084', false);
+          } else {
+            navigate('elfldr yanıt vermedi \u2014 yönlendiriliyorum\u2026');
+          }
+        }, function () {
+          navigate('Doğrudan istek engellendi \u2014 yönlendiriliyorum\u2026');
+        });
+      } catch (e) {
+        window.location.href = url;
+      }
+    });
   }
 
   timer = setInterval(loop, 200);
