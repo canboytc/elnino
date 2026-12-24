@@ -38,9 +38,26 @@ Jailbreak tamamlandıktan sonra sayfadaki **PS5'e Gönder** butonu Payload Manag
 - Panel: **http://<PS5-IP>:8084** (ör. `http://192.168.1.35:8084`) — PC, telefon veya PS5 tarayıcısından açılır.
 - Panelden **kstuff**, etaHEN vb. payload'lar indirilebilir; PC'den `.elf` yüklenebilir.
 - **ELF İndir** butonu dosyayı bilgisayara indirir (USB'ye kopyalayıp kullanmak için).
-- PC'den komut satırıyla göndermek için: `curl "http://<PS5-IP>:9021/?uri=https://canboytc.github.io/elnino/payloads/pldmgr_v0.6.6.elf&pipe=0"`
+- PC'den komut satırıyla göndermek için: `curl "http://<PS5-IP>:9021/?uri=https://raw.githubusercontent.com/canboytc/elnino/main/payloads/pldmgr_v0.6.6.elf&pipe=0"`
+
+> Not: GitHub Pages `.elf` dosyalarını gzip'li gönderir (Content-Encoding: gzip); PS5'teki elfldr gzip'i açamadığı için `?uri=` adresinde **raw.githubusercontent.com** kullanılmalıdır.
 
 Kaynak: [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) (GPL-3.0).
+
+## 14.20 payload zinciri (24 Aralık 2026)
+
+Jailbreak tamamlandıktan sonra (elfldr 9021) **sırayla** gönderilir: `kstuff.elf` → (FPKG yaması oturana kadar ~2 dk bekle) → `ShadowMountPlus.elf` → `nanodns.elf` → `ftpsrv.elf`.
+Dosyalar `payloads/` klasöründe (raw.githubusercontent.com üzerinden indirilebilir) — SHA-256 değerleri kaynak sürümlerin resmî digest'leriyle birebir aynıdır.
+
+| Payload | Sürüm / kaynak | SHA-256 |
+|---|---|---|
+| `kstuff.elf` | ElKerninoStuff **0.1.2** — [Fenix46/kstuff-ng-14.23](https://github.com/Fenix46/kstuff-ng-14.23/releases/tag/v0.1.2) (14.20 + 14.22 + 14.23 FPKG profili) | `9f8a3524…4e2f` |
+| `ShadowMountPlus.elf` | **1.7beta11-14.23.1** — [Fenix46/ShadowMountPlus-14.23](https://github.com/Fenix46/ShadowMountPlus-14.23/releases/tag/1.7beta11-14.23.1) | `e9ffa4dc…e713` |
+| `nanodns.elf` | **0.4** — [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS/releases/tag/0.4) | `fea649ce…1ab1` |
+| `ftpsrv.elf` | **v0.23** — [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases/tag/v0.23) | `93a20d62…2ab9` |
+
+- Doğrudan PS5'e gönderme (guide sayfası yerine PC'den): `curl "http://192.168.1.35:9021/?uri=https://raw.githubusercontent.com/canboytc/elnino/main/payloads/kstuff.elf"`
+- Çevrimdışı tek tuş: [eymenhuda/elnino-autoloader](https://github.com/eymenhuda/elnino-autoloader) v1.0.0 — bir kez kurulur, sonra ElNino ana ekrandan DNS/PC olmadan açılır; USB'deki `ps5_autoloader/autoload.txt` listesini kendisi gönderir.
 
 ## Ekran görüntüsü / arayüz
 
