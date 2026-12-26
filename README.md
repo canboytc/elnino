@@ -44,20 +44,21 @@ Jailbreak tamamlandıktan sonra sayfadaki **PS5'e Gönder** butonu Payload Manag
 
 Kaynak: [itsPLK/ps5-payload-manager](https://github.com/itsPLK/ps5-payload-manager) (GPL-3.0).
 
-## 14.20 payload zinciri (24 Aralık 2026)
+## 14.20 payload zinciri (güncellendi 26 Aralık 2026)
 
-Jailbreak tamamlandıktan sonra (elfldr 9021) **sırayla** gönderilir: `kstuff.elf` → (FPKG yaması oturana kadar ~2 dk bekle) → `ShadowMountPlus.elf` → `nanodns.elf` → `ftpsrv.elf`.
+Jailbreak tamamlandıktan sonra (elfldr 9021) **sırayla** gönderilir: `kstuff.elf` → (FPKG yaması oturana kadar ~20-30 sn bekle; ekranda **"FPKG patch installed successfully"** bildirimini gör) → `ShadowMountPlus.elf` → `nanodns.elf` → `ftpsrv.elf`.
 Dosyalar `payloads/` klasöründe (raw.githubusercontent.com üzerinden indirilebilir) — SHA-256 değerleri kaynak sürümlerin resmî digest'leriyle birebir aynıdır.
 
 | Payload | Sürüm / kaynak | SHA-256 |
 |---|---|---|
-| `kstuff.elf` | ElKerninoStuff **0.1.2** — [Fenix46/kstuff-ng-14.23](https://github.com/Fenix46/kstuff-ng-14.23/releases/tag/v0.1.2) (14.20 + 14.22 + 14.23 FPKG profili) | `9f8a3524…4e2f` |
+| `kstuff.elf` | ElKerninoStuff **0.1.4** — [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx/releases/tag/v0.1.4) (14.00–14.42 profilleri; 14.20 dahil. Hızlı alias-L2 kurulumu ~51 sn → ~20 sn, PS4 FPKG desteği) — 2.031.528 bayt | `f8bcdcb3…f4d9` |
 | `ShadowMountPlus.elf` | **1.7beta11-14.23.1** — [Fenix46/ShadowMountPlus-14.23](https://github.com/Fenix46/ShadowMountPlus-14.23/releases/tag/1.7beta11-14.23.1) | `e9ffa4dc…e713` |
 | `nanodns.elf` | **0.4** — [drakmor/nanoDNS](https://github.com/drakmor/nanoDNS/releases/tag/0.4) | `fea649ce…1ab1` |
 | `ftpsrv.elf` | **v0.23** — [ps5-payload-dev/ftpsrv](https://github.com/ps5-payload-dev/ftpsrv/releases/tag/v0.23) | `93a20d62…2ab9` |
 
 - Doğrudan PS5'e gönderme (guide sayfası yerine PC'den): `curl "http://192.168.1.35:9021/?uri=https://raw.githubusercontent.com/canboytc/elnino/main/payloads/kstuff.elf"`
 - Çevrimdışı tek tuş: [eymenhuda/elnino-autoloader](https://github.com/eymenhuda/elnino-autoloader) v1.0.0 — bir kez kurulur, sonra ElNino ana ekrandan DNS/PC olmadan açılır; USB'deki `ps5_autoloader/autoload.txt` listesini kendisi gönderir.
+- **ElKerninoStuff 0.1.4 notları (14.20 için):** 14.00–14.42 aralığında test edildi; 14.20 profili 0.1.2'den beri vardı, 0.1.3 PS4 FPKG + 14.40/14.42 profillerini, 0.1.4 ise hızlandırılmış alias-L2 yüklemesini (~51 sn → ~20 sn) getirdi. Geliştirici HEN olmadan çalıştırmayı ve deneysel görmeyi öneriyor; retail oyunlarda kupa (trophy) hatası hâlâ açık. Aynı kstuff'u üst üste gönderme.
 
 ## Ekran görüntüsü / arayüz
 
